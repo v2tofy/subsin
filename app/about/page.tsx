@@ -1,0 +1,204 @@
+"use client";
+
+import Link from "next/link";
+import { motion, useReducedMotion } from "motion/react";
+import { Captions, Languages, ShieldCheck } from "lucide-react";
+import MatrixBackground from "@/components/MatrixBackground";
+import { LiquidGlassCard } from "@/components/LiquidGlass";
+import HeaderAuth from "@/components/HeaderAuth";
+
+export default function AboutPage() {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <>
+      <MatrixBackground />
+
+      {/* Header Card (Liquid Glass) — identical to Home */}
+      <header className="relative z-10 max-w-2xl mx-auto w-full safe-x safe-top">
+        <LiquidGlassCard
+          hoverScale={false}
+          className="rounded-2xl px-4 py-2 sm:px-5 sm:py-2.5"
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <Link
+                href="/"
+                className="nav-bar__title text-lg sm:text-xl font-bold tracking-tight leading-tight hover:opacity-80 transition-opacity"
+              >
+                SubSin
+              </Link>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <HeaderAuth />
+            </div>
+          </div>
+        </LiquidGlassCard>
+      </header>
+
+      <main className="page relative z-10 max-w-2xl mx-auto w-full flex-1 flex flex-col safe-x py-2 space-y-2.5">
+        {/* 1. About SubSin Card */}
+        <section aria-labelledby="about-heading">
+          <LiquidGlassCard hoverScale={false} className="p-3.5 sm:p-4">
+            <div className="flex flex-col gap-2.5">
+              <h2
+                id="about-heading"
+                className="group__label text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]"
+              >
+                1. About SubSin
+              </h2>
+
+              <motion.div
+                whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                transition={{ type: "spring", bounce: 0, duration: 0.25 }}
+                className="rounded-xl px-3.5 sm:px-4 py-3 flex items-start sm:items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
+              >
+                <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#007AFF]/12 dark:bg-[#0A84FF]/22 text-[#007AFF] dark:text-[#0A84FF]">
+                  <Captions className="w-5 h-5" />
+                </span>
+                <div className="min-w-0 flex-1 space-y-0.5">
+                  <div className="text-sm font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-white">
+                    AI Sinhala Subtitle Translator
+                  </div>
+                  <p className="text-[12.5px] sm:text-[13px] leading-[1.55] tracking-[0.005em] text-[#3A3A3C] dark:text-[#D1D1D6]">
+                    Fast, natural English-to-Sinhala .srt subtitle translation
+                    while keeping every original timestamp and cue format
+                    intact.
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+          </LiquidGlassCard>
+        </section>
+
+        {/* 2. Key Features Card */}
+        <section aria-labelledby="features-heading">
+          <LiquidGlassCard hoverScale={false} className="p-3.5 sm:p-4">
+            <div className="flex flex-col gap-2.5">
+              <h2
+                id="features-heading"
+                className="group__label text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]"
+              >
+                2. Key Features
+              </h2>
+
+              <div className="flex flex-col gap-2">
+                <motion.div
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                  transition={{ type: "spring", bounce: 0, duration: 0.25 }}
+                  className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#5856D6]/12 dark:bg-[#5E5CE6]/22 text-[#5856D6] dark:text-[#7D7AFF]">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="lucide lucide-wand preview-icon"
+                    >
+                      <path d="M15 4V2" />
+                      <path d="M15 16v-2" />
+                      <path d="M8 9h2" />
+                      <path d="M20 9h2" />
+                      <path d="M17.8 11.8 19 13" />
+                      <path d="M15 9h.01" />
+                      <path d="M17.8 6.2 19 5" />
+                      <path d="m3 21 9-9" />
+                      <path d="M12.2 6.2 11 5" />
+                    </svg>
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white">
+                      Natural Sinhala AI
+                    </div>
+                    <div className="text-[12.5px] leading-[1.45] text-[#6E6E73] dark:text-[#98989D]">
+                      Context-aware dialogue tuned for movies, series, and
+                      educational videos.
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                  transition={{ type: "spring", bounce: 0, duration: 0.25 }}
+                  className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#007AFF]/12 dark:bg-[#0A84FF]/22 text-[#007AFF] dark:text-[#0A84FF]">
+                    <Languages className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white">
+                      Exact Timecodes
+                    </div>
+                    <div className="text-[12.5px] leading-[1.45] text-[#6E6E73] dark:text-[#98989D]">
+                      Every cue index and timestamp stays preserved so your .srt
+                      syncs instantly.
+                    </div>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+                  transition={{ type: "spring", bounce: 0, duration: 0.25 }}
+                  className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
+                >
+                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#34C759]/14 dark:bg-[#30D158]/20 text-[#1B7F37] dark:text-[#30D158]">
+                    <ShieldCheck className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white">
+                      Simple &amp; Free
+                    </div>
+                    <div className="text-[12.5px] leading-[1.45] text-[#6E6E73] dark:text-[#98989D]">
+                      Upload your subtitle file, translate in seconds, and
+                      download right away.
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+
+              <Link
+                href="/"
+                className="apple-press btn btn--primary btn--full min-h-[44px] w-full rounded-[10px] font-semibold text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 mt-0.5"
+              >
+                <Languages className="w-[18px] h-[18px]" />
+                <span>Start Translating .srt</span>
+              </Link>
+            </div>
+          </LiquidGlassCard>
+        </section>
+      </main>
+
+      <footer className="relative z-10 max-w-2xl mx-auto w-full safe-x safe-bottom">
+        <hr
+          className="w-full mb-3"
+          style={{
+            height: "1px",
+            border: "none",
+            backgroundColor: "var(--color-separator)",
+          }}
+        />
+        <div className="pb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#6E6E73] dark:text-[#98989D]">
+          <span className="font-medium tracking-tight">
+            SubSin &copy; 2026
+          </span>
+          <div className="flex items-center gap-3">
+            <a
+              href="https://github.com/c8rtoffe/SubKit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="apple-press font-medium hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
