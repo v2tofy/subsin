@@ -122,6 +122,14 @@ export default function Home() {
       return;
     }
 
+    if (file.size > 1_000_000) {
+      setFeedback({
+        type: "error",
+        text: "File is too large. Maximum allowed size is 1 MB.",
+      });
+      return;
+    }
+
     setSelectedFile(file);
     setAdClicks(0);
     setFeedback(null);

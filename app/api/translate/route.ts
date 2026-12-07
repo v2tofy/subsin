@@ -4,6 +4,9 @@ import { supabase } from "@/lib/supabase";
 
 export const maxDuration = 60;
 
+const MAX_SRT_BYTES = 1_000_000;
+const MAX_CUES = 3_000;
+
 const SYSTEM_PROMPT = `You are a professional movie and video subtitle translator.
 Translate the given English subtitle lines into Natural Spoken Sinhala (ස්වභාවික කථන සිංහල) suitable for movies and videos—do not translate word-for-word.
 Preserve line breaks within a subtitle cue where natural.
@@ -78,11 +81,25 @@ export async function POST(request: Request) {
     );
   }
 
+  if (Buffer.byteLength(srtText, "utf8") > MAX_SRT_BYTES) {
+    return NextResponse.json(
+      { error: "SRT file exceeds the 1 MB maximum size limit." },
+      { status: 413 }
+    );
+  }
+
   const cues = parseSrt(srtText);
   if (cues.length === 0) {
     return NextResponse.json(
       { error: "No valid subtitle cues found in .srt file." },
       { status: 400 }
+    );
+  }
+
+  if (cues.length > MAX_CUES) {
+    return NextResponse.json(
+      { error: `SRT file exceeds the ${MAX_CUES} subtitle cue limit.` },
+      { status: 413 }
     );
   }
 
@@ -119,10 +136,12 @@ export async function POST(request: Request) {
           });
 
           const payload = batch.map((c) => ({ id: c.id, text: c.text }));
+          const allowedIds = new Set(batch.map((c) => c.id));
           const res = await fetch(
             "https://openrouter.ai/api/v1/chat/completions",
             {
               method: "POST",
+              signal: AbortSignal.timeout(25_000),
               headers: {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${apiKey}`,
@@ -141,10 +160,10 @@ export async function POST(request: Request) {
           );
 
           if (!res.ok) {
-            const errText = await res.text();
+            await res.text().catch(() => "");
             send({
               type: "error",
-              error: `OpenRouter API error (${res.status}): ${errText}`,
+              error: `Translation provider error (${res.status}). Please try again.`,
             });
             return;
           }
@@ -191,6 +210,7 @@ export async function POST(request: Request) {
             for (const item of parsed.translations) {
               if (
                 typeof item.id === "number" &&
+                allowedIds.has(item.id) &&
                 typeof item.text === "string"
               ) {
                 translationMap.set(item.id, item.text);
