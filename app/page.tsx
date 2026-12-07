@@ -8,7 +8,6 @@ import {
   Captions,
   ChevronDown,
   Download,
-  ExternalLink,
   Film,
   FolderOpen,
   Languages,
@@ -19,14 +18,6 @@ import { LiquidGlassCard } from "@/components/LiquidGlass";
 import MatrixBackground from "@/components/MatrixBackground";
 import HeaderAuth from "@/components/HeaderAuth";
 import { supabase } from "@/lib/supabase";
-
-interface UsageStats {
-  model: string;
-  promptTokens: number;
-  completionTokens: number;
-  totalTokens: number;
-  cost: string;
-}
 
 const AD_DIRECT_LINK = "https://uplcm.com/4/10764607";
 
@@ -63,10 +54,7 @@ export default function Home() {
 
   const [isTranslating, setIsTranslating] = useState(false);
   const [adClicks, setAdClicks] = useState(0);
-  const [adModalOpen, setAdModalOpen] = useState(false);
-  const [adCountdown, setAdCountdown] = useState(5);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
-  const [usage, setUsage] = useState<UsageStats | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -84,8 +72,6 @@ export default function Home() {
       if (!token) {
         setSelectedFile(null);
         setAdClicks(0);
-        setAdModalOpen(false);
-        setUsage(null);
       }
     });
 
@@ -170,8 +156,7 @@ export default function Home() {
     }
 
     setAdClicks(0);
-    setAdCountdown(5);
-    setAdModalOpen(true);
+    void handleTranslate();
   };
 
   const handleTranslate = async () => {
@@ -204,13 +189,6 @@ export default function Home() {
       const decoder = new TextDecoder();
       let buffer = "";
       let translatedSrt = "";
-      let finalUsage: {
-        model?: string;
-        promptTokens?: number;
-        completionTokens?: number;
-        totalTokens?: number;
-        cost?: number;
-      } | null = null;
 
       const processStreamLine = (rawLine: string) => {
         const trimmed = rawLine.trim();
@@ -223,13 +201,6 @@ export default function Home() {
           currentBatch?: number;
           error?: string;
           srt?: string;
-          usage?: {
-            model?: string;
-            promptTokens?: number;
-            completionTokens?: number;
-            totalTokens?: number;
-            cost?: number;
-          };
         };
         try {
           event = JSON.parse(trimmed);
@@ -255,10 +226,7 @@ export default function Home() {
         } else if (event.type === "error") {
           throw new Error(event.error || "Translation failed.");
         } else if (event.type === "done") {
-          return {
-            srt: event.srt ?? "",
-            usage: event.usage ?? null,
-          };
+          return event.srt ?? "";
         }
 
         return null;
@@ -279,8 +247,7 @@ export default function Home() {
         for (const line of lines) {
           const result = processStreamLine(line);
           if (result) {
-            translatedSrt = result.srt;
-            finalUsage = result.usage;
+            translatedSrt = result;
           }
         }
 
@@ -302,20 +269,6 @@ export default function Home() {
       a.click();
       URL.revokeObjectURL(url);
 
-      if (finalUsage) {
-        const numericCost = Number(finalUsage.cost);
-        setUsage({
-          model: finalUsage.model || "deepseek/deepseek-v4.1-flash",
-          promptTokens: finalUsage.promptTokens ?? 0,
-          completionTokens: finalUsage.completionTokens ?? 0,
-          totalTokens: finalUsage.totalTokens ?? 0,
-          cost: Number.isFinite(numericCost)
-            ? `$${numericCost.toFixed(4)}`
-            : "-",
-        });
-      }
-
-      window.dispatchEvent(new Event("subsin-usage-updated"));
       setFeedback({
         type: "success",
         text: `Translated and downloaded ${baseName}.si.srt`,
@@ -330,20 +283,6 @@ export default function Home() {
       setIsTranslating(false);
     }
   };
-
-  useEffect(() => {
-    if (!adModalOpen) return;
-    const timer = window.setTimeout(() => {
-      if (adCountdown <= 1) {
-        setAdModalOpen(false);
-        void handleTranslate();
-      } else {
-        setAdCountdown((prev) => prev - 1);
-      }
-    }, 1000);
-    return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [adModalOpen, adCountdown]);
 
   return (
     <>
@@ -602,60 +541,6 @@ export default function Home() {
                         : "Translate & Download .srt"}
                   </span>
                 </button>
-
-                {usage && (
-                  <motion.div
-                    id="usage-summary"
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, y: 6 }
-                    }
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={
-                      prefersReducedMotion
-                        ? { duration: 0.15 }
-                        : { type: "spring", bounce: 0, duration: 0.3 }
-                    }
-                    className="rounded-2xl bg-black/[0.03] dark:bg-white/[0.06] border border-black/[0.06] dark:border-white/[0.08] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums"
-                  >
-                    <div className="flex items-center min-w-0">
-                      <span className="font-semibold tracking-tight text-[#1D1D1F] dark:text-white whitespace-nowrap">
-                        Last Translation
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-[#767680]/10 dark:bg-[#767680]/22 px-2.5 py-1 inline-flex items-center gap-1">
-                        <span className="text-[#6E6E73] dark:text-[#98989D]">
-                          Prompt
-                        </span>
-                        <span className="font-semibold text-[#1D1D1F] dark:text-white">
-                          {usage.promptTokens}
-                        </span>
-                      </span>
-                      <span className="rounded-full bg-[#767680]/10 dark:bg-[#767680]/22 px-2.5 py-1 inline-flex items-center gap-1">
-                        <span className="text-[#6E6E73] dark:text-[#98989D]">
-                          Output
-                        </span>
-                        <span className="font-semibold text-[#1D1D1F] dark:text-white">
-                          {usage.completionTokens}
-                        </span>
-                      </span>
-                      <span className="rounded-full bg-[#767680]/10 dark:bg-[#767680]/22 px-2.5 py-1 inline-flex items-center gap-1">
-                        <span className="text-[#6E6E73] dark:text-[#98989D]">
-                          Total
-                        </span>
-                        <span className="font-semibold text-[#1D1D1F] dark:text-white">
-                          {usage.totalTokens}
-                        </span>
-                      </span>
-                      <span className="rounded-full bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF] px-2.5 py-1 inline-flex items-center gap-1 font-semibold">
-                        <span>Cost</span>
-                        <span>{usage.cost}</span>
-                      </span>
-                    </div>
-                  </motion.div>
-                )}
               </div>
             </LiquidGlassCard>
           </section>
@@ -871,58 +756,6 @@ export default function Home() {
           </>
         )}
       </main>
-
-      <AnimatePresence>
-        {adModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-md p-4"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 4 }}
-              transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-              className="w-full max-w-sm rounded-2xl border border-black/[0.08] dark:border-white/[0.14] bg-white/95 dark:bg-[#1C1C1E]/95 p-6 shadow-2xl text-center space-y-4"
-            >
-              <div className="mx-auto w-12 h-12 rounded-full bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF] flex items-center justify-center text-lg font-bold">
-                {adCountdown}s
-              </div>
-
-              <div className="space-y-1">
-                <h2 className="text-base font-semibold tracking-tight text-[#1D1D1F] dark:text-white">
-                  Unlocking Free Translation
-                </h2>
-                <p className="text-xs text-[#6E6E73] dark:text-[#98989D]">
-                  Please wait {adCountdown}s while the sponsor ad opens. Your
-                  translation will start automatically.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-2 pt-1">
-                <a
-                  href={AD_DIRECT_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="apple-press w-full min-h-[40px] rounded-[10px] bg-[#007AFF] dark:bg-[#0A84FF] text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5"
-                >
-                  <span>Open Sponsor Ad</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setAdModalOpen(false)}
-                  className="w-full min-h-[36px] rounded-[10px] text-xs font-medium text-[#6E6E73] dark:text-[#98989D] hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
-                >
-                  Cancel
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <footer className="relative z-10 max-w-2xl mx-auto w-full safe-x safe-bottom">
         <hr
