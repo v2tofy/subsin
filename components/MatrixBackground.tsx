@@ -85,21 +85,12 @@ export default function MatrixBackground() {
       ctx.fillStyle = darkQuery.matches ? "#1C1C1E" : "#F5F5F7";
       ctx.fillRect(0, 0, width, height);
 
-      if (isMobile) {
-        if (rafId !== null) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      } else if (rafId === null) {
+      if (rafId === null) {
         rafId = window.requestAnimationFrame(drawFrame);
       }
     }
 
     function drawFrame(now: number) {
-      if (width < 640) {
-        rafId = null;
-        return;
-      }
       rafId = window.requestAnimationFrame(drawFrame);
       if (!ctx || document.hidden || now - lastFrameTime < frameIntervalMs) {
         return;
@@ -126,6 +117,7 @@ export default function MatrixBackground() {
         "rgba(110, 110, 115, 0.22)", // Apple Gray (#6E6E73)
       ];
 
+      const isMobile = width < 640;
       const centerHalfWidth = 336; // max-w-2xl (672px) / 2
       const centerLeft = width * 0.5 - centerHalfWidth;
       const centerRight = width * 0.5 + centerHalfWidth;
@@ -133,7 +125,7 @@ export default function MatrixBackground() {
       for (let i = 0; i < columns; i++) {
         const y = drops[i] * fontSize;
         const x = i * columnWidth + columnWidth * 0.5;
-        if (y > 0 && (x < centerLeft || x > centerRight)) {
+        if (y > 0 && (isMobile || x < centerLeft || x > centerRight)) {
           const char = pickChar();
           ctx.fillStyle = isDark
             ? darkTrailPalette[i % darkTrailPalette.length]
