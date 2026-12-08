@@ -28,10 +28,30 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://subsin.vercel.app";
+
 export const metadata: Metadata = {
-  title: "SubSin",
+  metadataBase: new URL(SITE_URL),
+  title: "SubSin — AI Sinhala Subtitle Translator",
   description:
     "Translate English .srt subtitles into natural spoken Sinhala in seconds with 100% locked timestamps and UTF-8 .si.srt output.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "SubSin — AI Sinhala Subtitle Translator",
+    description:
+      "Translate English .srt subtitles into natural spoken Sinhala in seconds with 100% locked timestamps.",
+    url: SITE_URL,
+    siteName: "SubSin",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -44,11 +64,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Script
           id="al5sm-ad-tag"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         >{`(function(s){s.dataset.zone='12447217',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}</Script>
         <Script
           id="n6wxm-vignette-tag"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         >{`(function(s){s.dataset.zone='12447328',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}</Script>
       </body>
     </html>

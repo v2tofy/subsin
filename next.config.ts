@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://subsin.vercel.app";
+
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.1.4"],
   cacheComponents: true,
@@ -11,6 +15,17 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    const hostname = new URL(SITE_URL).hostname.replace(/^www\./, "");
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: `www.${hostname}` }],
+        destination: `${SITE_URL}/:path*`,
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
