@@ -39,7 +39,6 @@ export default function MatrixBackground() {
     const englishChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     const timecodeChars = "0123456789:,-".split("");
 
-    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const fontSize = 15;
     const columnWidth = 22;
     const frameIntervalMs = 95;
@@ -85,7 +84,7 @@ export default function MatrixBackground() {
       }
       drops = nextDrops;
 
-      ctx.fillStyle = darkQuery.matches ? "#1C1C1E" : "#F5F5F7";
+      ctx.fillStyle = "#1C1C1E";
       ctx.fillRect(0, 0, width, height);
 
       if (rafId === null) {
@@ -100,10 +99,7 @@ export default function MatrixBackground() {
       }
       lastFrameTime = now;
 
-      const isDark = darkQuery.matches;
-      ctx.fillStyle = isDark
-        ? "rgba(28, 28, 30, 0.14)"
-        : "rgba(245, 245, 247, 0.12)";
+      ctx.fillStyle = "rgba(28, 28, 30, 0.14)";
       ctx.fillRect(0, 0, width, height);
 
       ctx.font = `500 ${fontSize}px "Sinhala Sangam MN", "Noto Sans Sinhala", "Inter", monospace`;
@@ -113,11 +109,6 @@ export default function MatrixBackground() {
         "rgba(10, 132, 255, 0.45)", // Apple Blue (#0A84FF)
         "rgba(92, 174, 255, 0.36)", // Apple Light Blue (#5CAEFF)
         "rgba(152, 152, 157, 0.30)", // Apple Gray (#98989D)
-      ];
-      const lightTrailPalette = [
-        "rgba(0, 122, 255, 0.62)", // Apple Blue (#007AFF)
-        "rgba(0, 88, 204, 0.50)", // Apple Deep Blue
-        "rgba(72, 72, 74, 0.42)", // Apple Slate Gray (#48484A)
       ];
 
       const isPhone = coarsePointerQuery.matches || Math.min(width, height) < 640;
@@ -130,9 +121,7 @@ export default function MatrixBackground() {
         const x = i * columnWidth + columnWidth * 0.5;
         if (y > 0 && (isPhone || x < centerLeft || x > centerRight)) {
           const char = pickChar();
-          ctx.fillStyle = isDark
-            ? darkTrailPalette[i % darkTrailPalette.length]
-            : lightTrailPalette[i % lightTrailPalette.length];
+          ctx.fillStyle = darkTrailPalette[i % darkTrailPalette.length];
           ctx.fillText(char, x, y);
         }
 
@@ -163,9 +152,6 @@ export default function MatrixBackground() {
     window.addEventListener("orientationchange", handleOrientationChange, {
       passive: true,
     });
-    if (typeof darkQuery.addEventListener === "function") {
-      darkQuery.addEventListener("change", resizeCanvas);
-    }
 
     return () => {
       if (rafId !== null) {
@@ -177,9 +163,6 @@ export default function MatrixBackground() {
       resizeObserver?.disconnect();
       window.removeEventListener("resize", resizeCanvas);
       window.removeEventListener("orientationchange", handleOrientationChange);
-      if (typeof darkQuery.removeEventListener === "function") {
-        darkQuery.removeEventListener("change", resizeCanvas);
-      }
     };
   }, []);
 

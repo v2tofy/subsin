@@ -38,9 +38,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${notoSansSinhala.variable} antialiased`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${notoSansSinhala.variable} dark antialiased`}
     >
-      <body className="bg-[#F5F5F7] dark:bg-[#1C1C1E] text-[#1D1D1F] dark:text-white antialiased selection:bg-[#007AFF]/20 min-h-dvh flex flex-col">
+      <body className="bg-[#1C1C1E] text-white antialiased selection:bg-[#0A84FF]/25 min-h-dvh flex flex-col">
         {children}
         <Script
           id="al5sm-ad-tag"
