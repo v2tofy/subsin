@@ -34,7 +34,7 @@ const SITE_URL =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "SubSin — AI Sinhala Subtitle Translator",
+  title: "SubSin",
   description:
     "Translate English .srt subtitles into natural spoken Sinhala in seconds with 100% locked timestamps and UTF-8 .si.srt output.",
   alternates: {
