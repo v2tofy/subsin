@@ -290,7 +290,7 @@ export default function Home() {
 
       {/* Header Card (Liquid Glass) */}
       <header className="relative z-10 max-w-2xl mx-auto w-full safe-x safe-top">
-        <LiquidGlassCard hoverScale={false} className="rounded-2xl px-4 py-2 sm:px-5 sm:py-2.5">
+        <LiquidGlassCard hoverScale={false} className="rounded-2xl px-3.5 py-2 sm:px-5 sm:py-2.5">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <h1 className="nav-bar__title text-lg sm:text-xl font-bold tracking-tight leading-tight">
@@ -304,7 +304,7 @@ export default function Home() {
         </LiquidGlassCard>
       </header>
 
-      <main className="page relative z-10 max-w-2xl mx-auto w-full flex-1 flex flex-col safe-x py-2 space-y-2.5">
+      <main className="page relative z-10 max-w-2xl mx-auto w-full flex-1 flex flex-col safe-x py-2 space-y-2 sm:space-y-2.5">
         <input
           ref={fileInputRef}
           type="file"
@@ -535,7 +535,7 @@ export default function Home() {
                 onClick={handleBrowseClick}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.975 }}
                 transition={{ type: "spring", bounce: 0, duration: 0.2 }}
-                className="btn btn--primary min-h-[40px] w-full rounded-xl font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2"
+                className="btn btn--primary min-h-[44px] sm:min-h-[40px] w-full rounded-xl font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2"
               >
                 {isAuthLoading ? (
                   <span id="browse-btn-label">Loading...</span>

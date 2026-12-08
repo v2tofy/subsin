@@ -18,7 +18,7 @@ export default function AboutPage() {
       <header className="relative z-10 max-w-2xl mx-auto w-full safe-x safe-top">
         <LiquidGlassCard
           hoverScale={false}
-          className="rounded-2xl px-4 py-2 sm:px-5 sm:py-2.5"
+          className="rounded-2xl px-3.5 py-2 sm:px-5 sm:py-2.5"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
@@ -30,13 +30,19 @@ export default function AboutPage() {
               </Link>
             </div>
             <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/"
+                className="inline-flex items-center justify-center min-h-[34px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] border border-black/[0.08] dark:border-white/[0.14] bg-white/75 dark:bg-white/[0.09] shadow-[0_1px_4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[0_1px_4px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] text-[#1D1D1F] dark:text-white select-none"
+              >
+                Home
+              </Link>
               <HeaderAuth />
             </div>
           </div>
         </LiquidGlassCard>
       </header>
 
-      <main className="page relative z-10 max-w-2xl mx-auto w-full flex-1 flex flex-col safe-x py-2 space-y-2.5">
+      <main className="page relative z-10 max-w-2xl mx-auto w-full flex-1 flex flex-col safe-x py-2 space-y-2 sm:space-y-2.5">
         {/* 1. About SubSin Card */}
         <section aria-labelledby="about-heading">
           <LiquidGlassCard hoverScale={false} className="p-3.5 sm:p-4">
@@ -161,14 +167,6 @@ export default function AboutPage() {
                   </div>
                 </motion.div>
               </div>
-
-              <Link
-                href="/"
-                className="apple-press btn btn--primary btn--full min-h-[44px] w-full rounded-[10px] font-semibold text-[15px] tracking-[-0.01em] inline-flex items-center justify-center gap-2 mt-0.5"
-              >
-                <Languages className="w-[18px] h-[18px]" />
-                <span>Start Translating .srt</span>
-              </Link>
             </div>
           </LiquidGlassCard>
         </section>
@@ -196,6 +194,12 @@ export default function AboutPage() {
             >
               GitHub
             </a>
+            <Link
+              href="/about"
+              className="apple-press font-medium hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
+            >
+              About Us
+            </Link>
           </div>
         </div>
       </footer>
