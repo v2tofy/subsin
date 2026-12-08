@@ -66,8 +66,8 @@ export default function MatrixBackground() {
       if (!canvas || !ctx) return;
       width = window.innerWidth;
       height = window.innerHeight;
-      const dpr =
-        width < 640 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      const isMobile = width < 640;
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -84,9 +84,22 @@ export default function MatrixBackground() {
 
       ctx.fillStyle = darkQuery.matches ? "#1C1C1E" : "#F5F5F7";
       ctx.fillRect(0, 0, width, height);
+
+      if (isMobile) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else if (rafId === null) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
     }
 
     function drawFrame(now: number) {
+      if (width < 640) {
+        rafId = null;
+        return;
+      }
       rafId = window.requestAnimationFrame(drawFrame);
       if (!ctx || document.hidden || now - lastFrameTime < frameIntervalMs) {
         return;
@@ -141,7 +154,6 @@ export default function MatrixBackground() {
     if (typeof darkQuery.addEventListener === "function") {
       darkQuery.addEventListener("change", resizeCanvas);
     }
-    rafId = window.requestAnimationFrame(drawFrame);
 
     return () => {
       if (rafId !== null) {
