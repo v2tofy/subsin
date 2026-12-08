@@ -103,7 +103,7 @@ export default function MatrixBackground() {
       const isDark = darkQuery.matches;
       ctx.fillStyle = isDark
         ? "rgba(28, 28, 30, 0.14)"
-        : "rgba(245, 245, 247, 0.16)";
+        : "rgba(245, 245, 247, 0.12)";
       ctx.fillRect(0, 0, width, height);
 
       ctx.font = `500 ${fontSize}px "Sinhala Sangam MN", "Noto Sans Sinhala", "Inter", monospace`;
@@ -115,9 +115,9 @@ export default function MatrixBackground() {
         "rgba(152, 152, 157, 0.30)", // Apple Gray (#98989D)
       ];
       const lightTrailPalette = [
-        "rgba(0, 122, 255, 0.32)", // Apple Blue (#007AFF)
-        "rgba(0, 98, 204, 0.26)", // Apple Deep Blue (#0062CC)
-        "rgba(110, 110, 115, 0.22)", // Apple Gray (#6E6E73)
+        "rgba(0, 122, 255, 0.62)", // Apple Blue (#007AFF)
+        "rgba(0, 88, 204, 0.50)", // Apple Deep Blue
+        "rgba(72, 72, 74, 0.42)", // Apple Slate Gray (#48484A)
       ];
 
       const isPhone = coarsePointerQuery.matches || Math.min(width, height) < 640;
