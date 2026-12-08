@@ -5,7 +5,6 @@ import { motion, useReducedMotion } from "motion/react";
 import { Captions, Languages, ShieldCheck } from "lucide-react";
 import MatrixBackground from "@/components/MatrixBackground";
 import { LiquidGlassCard } from "@/components/LiquidGlass";
-import HeaderAuth from "@/components/HeaderAuth";
 
 export default function AboutPage() {
   const prefersReducedMotion = useReducedMotion();
@@ -36,7 +35,6 @@ export default function AboutPage() {
               >
                 Home
               </Link>
-              <HeaderAuth />
             </div>
           </div>
         </LiquidGlassCard>

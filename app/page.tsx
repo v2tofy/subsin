@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Captions,
@@ -11,13 +10,10 @@ import {
   Film,
   FolderOpen,
   Languages,
-  Lock,
   Upload,
 } from "lucide-react";
 import { LiquidGlassCard } from "@/components/LiquidGlass";
 import MatrixBackground from "@/components/MatrixBackground";
-import HeaderAuth from "@/components/HeaderAuth";
-import { supabase } from "@/lib/supabase";
 
 const AD_DIRECT_LINK = "https://uplcm.com/4/10764607";
 
@@ -37,13 +33,9 @@ const FAQ_ITEMS = [
 ];
 
 export default function Home() {
-  const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const [accessToken, setAccessToken] = useState<string | null | undefined>(
-    undefined
-  );
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -56,49 +48,11 @@ export default function Home() {
   const [adClicks, setAdClicks] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
-  useEffect(() => {
-    let mounted = true;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (!mounted) return;
-      setAccessToken(data.session?.access_token ?? null);
-    });
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      const token = session?.access_token ?? null;
-      setAccessToken(token);
-      if (!token) {
-        setSelectedFile(null);
-        setAdClicks(0);
-      }
-    });
-
-    return () => {
-      mounted = false;
-      subscription.unsubscribe();
-    };
-  }, []);
-
-  const isAuthLoading = accessToken === undefined;
-  const isAuthenticated = Boolean(accessToken);
-
   const handleBrowseClick = () => {
-    if (isAuthLoading) return;
-    if (!isAuthenticated) {
-      router.push("/login");
-      return;
-    }
     fileInputRef.current?.click();
   };
 
   const processFile = (file: File) => {
-    if (isAuthLoading) return;
-    if (!isAuthenticated) {
-      router.push("/login");
-      return;
-    }
     const ext = file.name.split(".").pop()?.toLowerCase();
     if (ext !== "srt") {
       setFeedback({
@@ -138,10 +92,6 @@ export default function Home() {
   };
 
   const handleTranslateClick = () => {
-    if (!isAuthenticated) {
-      router.push("/login");
-      return;
-    }
     if (!selectedFile || isTranslating) return;
     window.open(AD_DIRECT_LINK, "_blank", "noopener,noreferrer");
 
@@ -160,7 +110,7 @@ export default function Home() {
   };
 
   const handleTranslate = async () => {
-    if (!selectedFile || !accessToken) return;
+    if (!selectedFile) return;
 
     setIsTranslating(true);
     setFeedback({ type: "info", text: "Parsing .srt file..." });
@@ -171,7 +121,6 @@ export default function Home() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${accessToken}`,
         },
         body: JSON.stringify({ srtText: text }),
       });
@@ -297,9 +246,6 @@ export default function Home() {
                 SubSin
               </h1>
             </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <HeaderAuth />
-            </div>
           </div>
         </LiquidGlassCard>
       </header>
@@ -404,7 +350,7 @@ export default function Home() {
             hoverScale={false}
             onDragOver={(e) => {
               e.preventDefault();
-              if (isAuthenticated) setIsDragging(true);
+              setIsDragging(true);
             }}
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
@@ -453,15 +399,7 @@ export default function Home() {
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={
-                      isAuthLoading
-                        ? "checking"
-                        : !isAuthenticated
-                          ? "locked"
-                          : selectedFile
-                            ? "loaded"
-                            : "empty"
-                    }
+                    key={selectedFile ? "loaded" : "empty"}
                     initial={
                       prefersReducedMotion
                         ? { opacity: 0 }
@@ -479,20 +417,12 @@ export default function Home() {
                         : { type: "spring", bounce: 0, duration: 0.25 }
                     }
                     className={`w-10 h-10 rounded-xl inline-flex items-center justify-center ${
-                      isAuthLoading
-                        ? "bg-[#767680]/12 dark:bg-[#767680]/28 text-[#6E6E73] dark:text-[#98989D]"
-                        : !isAuthenticated
-                          ? "bg-[#FF9500]/12 dark:bg-[#FF9F0A]/20 text-[#CC7700] dark:text-[#FF9F0A]"
-                          : selectedFile
-                            ? "bg-[#007AFF]/14 dark:bg-[#0A84FF]/22 text-[#007AFF] dark:text-[#0A84FF]"
-                            : "bg-[#767680]/12 dark:bg-[#767680]/28 text-[#6E6E73] dark:text-[#98989D]"
+                      selectedFile
+                        ? "bg-[#007AFF]/14 dark:bg-[#0A84FF]/22 text-[#007AFF] dark:text-[#0A84FF]"
+                        : "bg-[#767680]/12 dark:bg-[#767680]/28 text-[#6E6E73] dark:text-[#98989D]"
                     }`}
                   >
-                    {isAuthLoading ? (
-                      <Captions className="w-5 h-5" />
-                    ) : !isAuthenticated ? (
-                      <Lock className="w-5 h-5" />
-                    ) : selectedFile ? (
+                    {selectedFile ? (
                       <Film className="w-5 h-5" />
                     ) : (
                       <Captions className="w-5 h-5" />
@@ -505,25 +435,15 @@ export default function Home() {
                     id="selected-file-name"
                     className="text-[15px] font-semibold tracking-tight truncate"
                   >
-                    {isAuthLoading
-                      ? "Checking Session..."
-                      : !isAuthenticated
-                        ? "Sign In Required"
-                        : selectedFile
-                          ? selectedFile.name
-                          : "No SRT File Uploaded"}
+                    {selectedFile ? selectedFile.name : "No SRT File Uploaded"}
                   </div>
                   <div
                     id="selected-file-path"
                     className="text-xs text-[#6E6E73] dark:text-[#98989D] truncate"
                   >
-                    {isAuthLoading
-                      ? "Verifying your account"
-                      : !isAuthenticated
-                        ? "Please sign in to upload and translate .srt files"
-                        : selectedFile
-                          ? `${(selectedFile.size / 1024).toFixed(1)} KB · Ready to translate`
-                          : "Drop your .srt file here or click to browse"}
+                    {selectedFile
+                      ? `${(selectedFile.size / 1024).toFixed(1)} KB · Ready to translate`
+                      : "Drop your .srt file here or click to browse"}
                   </div>
                 </div>
               </motion.div>
@@ -531,34 +451,21 @@ export default function Home() {
               <motion.button
                 id="browse-btn"
                 type="button"
-                disabled={isAuthLoading}
                 onClick={handleBrowseClick}
                 whileTap={prefersReducedMotion ? undefined : { scale: 0.975 }}
                 transition={{ type: "spring", bounce: 0, duration: 0.2 }}
                 className="btn btn--primary min-h-[44px] sm:min-h-[40px] w-full rounded-xl font-semibold text-sm tracking-tight inline-flex items-center justify-center gap-2"
               >
-                {isAuthLoading ? (
-                  <span id="browse-btn-label">Loading...</span>
-                ) : !isAuthenticated ? (
-                  <>
-                    <Lock className="w-[18px] h-[18px]" />
-                    <span id="browse-btn-label">Sign In to Upload SRT</span>
-                  </>
-                ) : (
-                  <>
-                    <FolderOpen className="w-[18px] h-[18px]" />
-                    <span id="browse-btn-label">
-                      {selectedFile
-                        ? "Upload Another SRT File"
-                        : "Upload SRT File"}
-                    </span>
-                  </>
-                )}
+                <FolderOpen className="w-[18px] h-[18px]" />
+                <span id="browse-btn-label">
+                  {selectedFile
+                    ? "Upload Another SRT File"
+                    : "Upload SRT File"}
+                </span>
               </motion.button>
 
-              <p className="text-[11px] text-[#6E6E73] dark:text-[#98989D] text-center">
-                Drop any .SRT. Get natural Sinhala subtitles in seconds — zero
-                sync drift.
+              <p className="text-[10.5px] sm:text-[11px] text-[#6E6E73] dark:text-[#98989D] text-center whitespace-nowrap">
+                Drop any .SRT for instant Sinhala subtitles.
               </p>
             </div>
           </LiquidGlassCard>

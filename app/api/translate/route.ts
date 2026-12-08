@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { buildSrt, chunkCues, parseSrt } from "@/lib/srt";
-import { supabase } from "@/lib/supabase";
 
 export const maxDuration = 60;
 
@@ -35,26 +34,6 @@ interface DeepSeekResponse {
 }
 
 export async function POST(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  const token = authHeader?.startsWith("Bearer ")
-    ? authHeader.slice(7).trim()
-    : null;
-
-  if (!token) {
-    return NextResponse.json(
-      { error: "Authentication required. Please sign in to translate." },
-      { status: 401 }
-    );
-  }
-
-  const { data: userData, error: authError } = await supabase.auth.getUser(token);
-  if (authError || !userData?.user) {
-    return NextResponse.json(
-      { error: "Invalid or expired session. Please sign in again." },
-      { status: 401 }
-    );
-  }
-
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
