@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Captions,
   ChevronDown,
+  ChevronRight,
   Download,
   Film,
   FolderOpen,
@@ -256,25 +257,66 @@ export default function Home() {
                   1. How It Works
                 </h2>
 
-                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                {/* Mobile: Unified Apple-style 3-step horizontal flow */}
+                <div className="sm:hidden rounded-xl border border-white/[0.09] bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-3 py-2.5 flex items-center justify-between gap-1">
+                  <div className="flex-1 flex flex-col items-center gap-1 min-w-0">
+                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-[#0A84FF]/20 text-[#0A84FF]">
+                      <Upload className="w-4 h-4" />
+                    </span>
+                    <span className="text-[11px] font-semibold tracking-[-0.01em] text-white/95 truncate">
+                      Upload
+                    </span>
+                  </div>
+
+                  <ChevronRight
+                    className="w-3.5 h-3.5 shrink-0 text-[#98989D]/65 -mt-3.5"
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex-1 flex flex-col items-center gap-1 min-w-0">
+                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-[#5E5CE6]/22 text-[#7D7AFF]">
+                      <Languages className="w-4 h-4" />
+                    </span>
+                    <span className="text-[11px] font-semibold tracking-[-0.01em] text-white/95 truncate">
+                      Translate
+                    </span>
+                  </div>
+
+                  <ChevronRight
+                    className="w-3.5 h-3.5 shrink-0 text-[#98989D]/65 -mt-3.5"
+                    aria-hidden="true"
+                  />
+
+                  <div className="flex-1 flex flex-col items-center gap-1 min-w-0">
+                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-[#30D158]/20 text-[#30D158]">
+                      <Download className="w-4 h-4" />
+                    </span>
+                    <span className="text-[11px] font-semibold tracking-[-0.01em] text-white/95 truncate">
+                      Download
+                    </span>
+                  </div>
+                </div>
+
+                {/* Desktop: 3-column tactile tiles */}
+                <div className="hidden sm:grid sm:grid-cols-3 gap-2">
                   <motion.div
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                     transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                    className="rounded-xl px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2.5 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
+                    className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 border border-white/[0.09] bg-white/[0.06] hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#007AFF]/12 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF]">
+                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#0A84FF]/20 text-[#0A84FF]">
                       <Upload className="w-4 h-4" />
                     </span>
-                    <div className="hidden sm:block min-w-0 flex-1 w-full">
-                      <div className="flex items-center justify-center sm:justify-start gap-1">
-                        <span className="hidden sm:inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#007AFF]/10 dark:bg-[#0A84FF]/18 text-[#007AFF] dark:text-[#0A84FF]">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1">
+                        <span className="inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#0A84FF]/18 text-[#0A84FF]">
                           1
                         </span>
-                        <span className="text-[11px] sm:text-xs font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white truncate">
+                        <span className="text-xs font-semibold tracking-[-0.01em] text-white truncate">
                           Upload .srt
                         </span>
                       </div>
-                      <div className="hidden sm:block text-[11px] leading-snug text-[#6E6E73] dark:text-[#98989D] truncate mt-0.5">
+                      <div className="text-[11px] leading-snug text-[#98989D] truncate mt-0.5">
                         Drop or browse file
                       </div>
                     </div>
@@ -283,21 +325,21 @@ export default function Home() {
                   <motion.div
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                     transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                    className="rounded-xl px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2.5 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
+                    className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 border border-white/[0.09] bg-white/[0.06] hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#5856D6]/12 dark:bg-[#5E5CE6]/22 text-[#5856D6] dark:text-[#7D7AFF]">
+                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#5E5CE6]/22 text-[#7D7AFF]">
                       <Languages className="w-4 h-4" />
                     </span>
-                    <div className="hidden sm:block min-w-0 flex-1 w-full">
-                      <div className="flex items-center justify-center sm:justify-start gap-1">
-                        <span className="hidden sm:inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#5856D6]/10 dark:bg-[#5E5CE6]/20 text-[#5856D6] dark:text-[#7D7AFF]">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1">
+                        <span className="inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#5E5CE6]/20 text-[#7D7AFF]">
                           2
                         </span>
-                        <span className="text-[11px] sm:text-xs font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white truncate">
+                        <span className="text-xs font-semibold tracking-[-0.01em] text-white truncate">
                           AI Translate
                         </span>
                       </div>
-                      <div className="hidden sm:block text-[11px] leading-snug text-[#6E6E73] dark:text-[#98989D] truncate mt-0.5">
+                      <div className="text-[11px] leading-snug text-[#98989D] truncate mt-0.5">
                         Natural Sinhala cues
                       </div>
                     </div>
@@ -306,21 +348,21 @@ export default function Home() {
                   <motion.div
                     whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                     transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                    className="rounded-xl px-2 py-2 sm:px-3 sm:py-2.5 flex flex-col sm:flex-row items-center text-center sm:text-left gap-1.5 sm:gap-2.5 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
+                    className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 border border-white/[0.09] bg-white/[0.06] hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
                   >
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#34C759]/14 dark:bg-[#30D158]/20 text-[#1B7F37] dark:text-[#30D158]">
+                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#30D158]/20 text-[#30D158]">
                       <Download className="w-4 h-4" />
                     </span>
-                    <div className="hidden sm:block min-w-0 flex-1 w-full">
-                      <div className="flex items-center justify-center sm:justify-start gap-1">
-                        <span className="hidden sm:inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#34C759]/12 dark:bg-[#30D158]/18 text-[#1B7F37] dark:text-[#30D158]">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1">
+                        <span className="inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#30D158]/18 text-[#30D158]">
                           3
                         </span>
-                        <span className="text-[11px] sm:text-xs font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white truncate">
+                        <span className="text-xs font-semibold tracking-[-0.01em] text-white truncate">
                           Download
                         </span>
                       </div>
-                      <div className="hidden sm:block text-[11px] leading-snug text-[#6E6E73] dark:text-[#98989D] truncate mt-0.5">
+                      <div className="text-[11px] leading-snug text-[#98989D] truncate mt-0.5">
                         Ready UTF-8 .si.srt
                       </div>
                     </div>
