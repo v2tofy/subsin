@@ -19,18 +19,11 @@ Return STRICT JSON only in this exact shape:
 Every input "id" must appear once in "translations" with its Sinhala translation.`;
 
 interface DeepSeekResponse {
-  model?: string;
   choices?: Array<{
     message?: {
       content?: string;
     };
   }>;
-  usage?: {
-    prompt_tokens?: number;
-    completion_tokens?: number;
-    total_tokens?: number;
-    cost?: number;
-  };
 }
 
 export async function POST(request: Request) {
@@ -100,13 +93,12 @@ export async function POST(request: Request) {
         });
 
         const translationMap = new Map<number, string>();
-        let promptTokens = 0;
-        let completionTokens = 0;
-        let totalTokens = 0;
-        let totalCost = 0;
-        let resolvedModel = model;
 
         for (let i = 0; i < batches.length; i++) {
+          if (request.signal.aborted) {
+            return;
+          }
+
           const batch = batches[i];
           send({
             type: "batch",
@@ -116,11 +108,16 @@ export async function POST(request: Request) {
 
           const payload = batch.map((c) => ({ id: c.id, text: c.text }));
           const allowedIds = new Set(batch.map((c) => c.id));
+          const fetchSignal =
+            typeof AbortSignal.any === "function"
+              ? AbortSignal.any([request.signal, AbortSignal.timeout(25_000)])
+              : AbortSignal.timeout(25_000);
+
           const res = await fetch(
             "https://openrouter.ai/api/v1/chat/completions",
             {
               method: "POST",
-              signal: AbortSignal.timeout(25_000),
+              signal: fetchSignal,
               headers: {
                 "Content-Type": "application/json",
                 Authorization: `Bearer ${apiKey}`,
@@ -128,7 +125,6 @@ export async function POST(request: Request) {
               body: JSON.stringify({
                 model,
                 response_format: { type: "json_object" },
-                usage: { include: true },
                 messages: [
                   { role: "system", content: SYSTEM_PROMPT },
                   { role: "user", content: JSON.stringify(payload) },
@@ -148,18 +144,6 @@ export async function POST(request: Request) {
           }
 
           const data = (await res.json()) as DeepSeekResponse;
-          if (data.model) resolvedModel = data.model;
-
-          const batchPrompt = data.usage?.prompt_tokens ?? 0;
-          const batchCompletion = data.usage?.completion_tokens ?? 0;
-          const batchTotal =
-            data.usage?.total_tokens ?? batchPrompt + batchCompletion;
-
-          promptTokens += batchPrompt;
-          completionTokens += batchCompletion;
-          totalTokens += batchTotal;
-          totalCost += Number(data.usage?.cost ?? 0);
-
           const content = data.choices?.[0]?.message?.content;
           if (!content) continue;
 
@@ -203,22 +187,17 @@ export async function POST(request: Request) {
         send({
           type: "done",
           srt: translatedSrt,
-          usage: {
-            model: resolvedModel,
-            promptTokens,
-            completionTokens,
-            totalTokens,
-            cost: totalCost,
-          },
         });
       } catch (err) {
-        send({
-          type: "error",
-          error:
-            err instanceof Error
-              ? err.message
-              : "Unexpected error during translation.",
-        });
+        if (!request.signal.aborted) {
+          send({
+            type: "error",
+            error:
+              err instanceof Error
+                ? err.message
+                : "Unexpected error during translation.",
+          });
+        }
       } finally {
         controller.close();
       }

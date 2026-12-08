@@ -9,19 +9,14 @@
 
   --color-bg: #1C1C1E;
   --color-surface: rgba(28, 28, 30, 0.86);
-  --color-surface-solid: #1C1C1E;
-  --color-field-bg: rgba(118, 118, 128, 0.24);
   --color-glass-edge: rgba(255, 255, 255, 0.10);
 
   --color-text-primary: #FFFFFF;
-  --color-text-secondary: #98989D;
   --color-separator: rgba(84, 84, 88, 0.65);
 
   --color-accent: #0A84FF;
   --color-accent-hover: #409CFF;
   --color-accent-text: #5CAEFF;
-  --color-accent-tint: rgba(10, 132, 255, 0.18);
-  --color-accent-tint-hover: rgba(10, 132, 255, 0.26);
   --color-accent-ring: rgba(10, 132, 255, 0.42);
   --color-on-accent: #FFFFFF;
 
@@ -134,22 +129,6 @@ body {
 .feedback__text {
   min-width: 0;
   word-break: break-word;
-}
-
-/* Inputs */
-.select-field {
-  color: var(--color-text-primary);
-  background-color: var(--color-field-bg);
-  border: 1px solid var(--color-separator);
-  font-family: inherit;
-  transition: border-color var(--duration-fast) var(--ease-apple),
-    box-shadow var(--duration-fast) var(--ease-apple);
-}
-
-.select-field:focus {
-  outline: none;
-  border-color: var(--color-accent);
-  box-shadow: var(--focus-ring);
 }
 
 /* Matrix Rain Background Canvas */

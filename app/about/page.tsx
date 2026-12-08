@@ -1,14 +1,19 @@
-"use client";
-
+import type { Metadata } from "next";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import { Captions, Languages, ShieldCheck } from "lucide-react";
 import MatrixBackground from "@/components/MatrixBackground";
 import { LiquidGlassCard } from "@/components/LiquidGlass";
 
-export default function AboutPage() {
-  const prefersReducedMotion = useReducedMotion();
+export const metadata: Metadata = {
+  title: "About Us | SubSin",
+  description:
+    "Learn how SubSin translates English .srt subtitles into natural spoken Sinhala while keeping original timecodes intact.",
+  alternates: {
+    canonical: "/about",
+  },
+};
 
+export default function AboutPage() {
   return (
     <>
       <MatrixBackground />
@@ -31,7 +36,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-2 shrink-0">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center min-h-[34px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] border border-black/[0.08] dark:border-white/[0.14] bg-white/75 dark:bg-white/[0.09] shadow-[0_1px_4px_rgba(0,0,0,0.06),inset_0_1px_0_rgba(255,255,255,0.75)] dark:shadow-[0_1px_4px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] text-[#1D1D1F] dark:text-white select-none"
+                className="inline-flex items-center justify-center min-h-[34px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-[-0.01em] border border-white/[0.14] bg-white/[0.09] shadow-[0_1px_4px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.12)] text-white select-none"
               >
                 Home
               </Link>
@@ -47,30 +52,26 @@ export default function AboutPage() {
             <div className="flex flex-col gap-2.5">
               <h2
                 id="about-heading"
-                className="group__label text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]"
+                className="group__label text-[11px] font-semibold uppercase tracking-wider text-[#98989D]"
               >
                 1. About SubSin
               </h2>
 
-              <motion.div
-                whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-                transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                className="rounded-xl px-3.5 sm:px-4 py-3 flex items-start sm:items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-              >
-                <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#007AFF]/12 dark:bg-[#0A84FF]/22 text-[#007AFF] dark:text-[#0A84FF]">
+              <div className="rounded-xl px-3.5 sm:px-4 py-3 flex items-start sm:items-center gap-3 border border-white/[0.09] bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#0A84FF]/22 text-[#0A84FF]">
                   <Captions className="w-5 h-5" />
                 </span>
                 <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="text-sm font-semibold tracking-[-0.015em] text-[#1D1D1F] dark:text-white">
+                  <h1 className="text-sm font-semibold tracking-[-0.015em] text-white">
                     AI Sinhala Subtitle Translator
-                  </div>
-                  <p className="text-[12.5px] sm:text-[13px] leading-[1.55] tracking-[0.005em] text-[#3A3A3C] dark:text-[#D1D1D6]">
+                  </h1>
+                  <p className="text-[12.5px] sm:text-[13px] leading-[1.55] tracking-[0.005em] text-[#D1D1D6]">
                     Fast, natural English-to-Sinhala .srt subtitle translation
                     while keeping every original timestamp and cue format
                     intact.
                   </p>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </LiquidGlassCard>
         </section>
@@ -81,18 +82,14 @@ export default function AboutPage() {
             <div className="flex flex-col gap-2.5">
               <h2
                 id="features-heading"
-                className="group__label text-[11px] font-semibold uppercase tracking-wider text-[#6E6E73] dark:text-[#98989D]"
+                className="group__label text-[11px] font-semibold uppercase tracking-wider text-[#98989D]"
               >
                 2. Key Features
               </h2>
 
               <div className="flex flex-col gap-2">
-                <motion.div
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-                  transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                  className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
-                >
-                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#5856D6]/12 dark:bg-[#5E5CE6]/22 text-[#5856D6] dark:text-[#7D7AFF]">
+                <div className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-white/[0.09] bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#5E5CE6]/22 text-[#7D7AFF]">
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
                       width="20"
@@ -104,6 +101,7 @@ export default function AboutPage() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       className="lucide lucide-wand preview-icon"
+                      aria-hidden="true"
                     >
                       <path d="M15 4V2" />
                       <path d="M15 16v-2" />
@@ -117,53 +115,45 @@ export default function AboutPage() {
                     </svg>
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white">
+                    <div className="text-sm font-semibold tracking-[-0.01em] text-white">
                       Natural Sinhala AI
                     </div>
-                    <div className="text-[12.5px] leading-[1.45] text-[#6E6E73] dark:text-[#98989D]">
+                    <div className="text-[12.5px] leading-[1.45] text-[#98989D]">
                       Context-aware dialogue tuned for movies, series, and
                       educational videos.
                     </div>
                   </div>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-                  transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                  className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
-                >
-                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#007AFF]/12 dark:bg-[#0A84FF]/22 text-[#007AFF] dark:text-[#0A84FF]">
+                <div className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-white/[0.09] bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#0A84FF]/22 text-[#0A84FF]">
                     <Languages className="w-5 h-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white">
+                    <div className="text-sm font-semibold tracking-[-0.01em] text-white">
                       Exact Timecodes
                     </div>
-                    <div className="text-[12.5px] leading-[1.45] text-[#6E6E73] dark:text-[#98989D]">
+                    <div className="text-[12.5px] leading-[1.45] text-[#98989D]">
                       Every cue index and timestamp stays preserved so your .srt
                       syncs instantly.
                     </div>
                   </div>
-                </motion.div>
+                </div>
 
-                <motion.div
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
-                  transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                  className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-black/[0.06] dark:border-white/[0.09] bg-white/55 dark:bg-white/[0.06] hover:bg-white/75 dark:hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
-                >
-                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#34C759]/14 dark:bg-[#30D158]/20 text-[#1B7F37] dark:text-[#30D158]">
+                <div className="rounded-xl px-3.5 sm:px-4 py-2.5 flex items-center gap-3 border border-white/[0.09] bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                  <span className="w-10 h-10 rounded-xl inline-flex items-center justify-center shrink-0 bg-[#30D158]/20 text-[#30D158]">
                     <ShieldCheck className="w-5 h-5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold tracking-[-0.01em] text-[#1D1D1F] dark:text-white">
+                    <div className="text-sm font-semibold tracking-[-0.01em] text-white">
                       Simple &amp; Free
                     </div>
-                    <div className="text-[12.5px] leading-[1.45] text-[#6E6E73] dark:text-[#98989D]">
+                    <div className="text-[12.5px] leading-[1.45] text-[#98989D]">
                       Upload your subtitle file, translate in seconds, and
                       download right away.
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
           </LiquidGlassCard>
@@ -179,7 +169,7 @@ export default function AboutPage() {
             backgroundColor: "var(--color-separator)",
           }}
         />
-        <div className="pb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#6E6E73] dark:text-[#98989D]">
+        <div className="pb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#98989D]">
           <span className="font-medium tracking-tight">
             SubSin &copy; 2026
           </span>
@@ -188,13 +178,13 @@ export default function AboutPage() {
               href="https://github.com/c8rtoffe/SubKit"
               target="_blank"
               rel="noopener noreferrer"
-              className="apple-press font-medium hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
+              className="apple-press font-medium hover:text-white transition-colors"
             >
               GitHub
             </a>
             <Link
               href="/about"
-              className="apple-press font-medium hover:text-[#1D1D1F] dark:hover:text-white transition-colors"
+              className="apple-press font-medium hover:text-white transition-colors"
             >
               About Us
             </Link>
