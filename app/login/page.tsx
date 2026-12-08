@@ -108,46 +108,9 @@ export default function LoginPage() {
       <MatrixBackground />
 
       <main className="page relative z-10 max-w-md mx-auto w-full flex-1 flex flex-col justify-center safe-x safe-top safe-bottom py-6">
-        <section aria-labelledby="login-heading">
+        <section aria-label="Authentication">
           <LiquidGlassCard hoverScale={false} className="p-5 sm:p-6">
             <div className="space-y-4">
-              {/* Optical Header */}
-              <div className="space-y-0.5">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={mode}
-                    initial={
-                      prefersReducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, y: -3, filter: "blur(3px)" }
-                    }
-                    animate={
-                      prefersReducedMotion
-                        ? { opacity: 1 }
-                        : { opacity: 1, y: 0, filter: "blur(0px)" }
-                    }
-                    exit={
-                      prefersReducedMotion
-                        ? { opacity: 0 }
-                        : { opacity: 0, y: 3, filter: "blur(3px)" }
-                    }
-                    transition={spring}
-                  >
-                    <h2
-                      id="login-heading"
-                      className="text-xl font-bold tracking-[-0.02em] leading-tight text-[#1D1D1F] dark:text-white"
-                    >
-                      {mode === "signin" ? "Sign In" : "Create Account"}
-                    </h2>
-                    <p className="text-[13px] leading-[1.45] text-[#6E6E73] dark:text-[#98989D] mt-0.5">
-                      {mode === "signin"
-                        ? "Welcome back to SubSin."
-                        : "Register to continue with SubSin."}
-                    </p>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
               {/* Apple Fluid Segmented Control (shared spring pill) */}
               <div
                 className="relative grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#767680]/12 dark:bg-[#767680]/25"

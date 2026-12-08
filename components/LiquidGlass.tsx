@@ -48,7 +48,8 @@ export function LiquidGlassCard({
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
         onDrop={onDrop}
-        className={`rounded-[24px] border border-black/[0.08] dark:border-white/[0.12] bg-white/88 dark:bg-[#2C2C2E]/90 shadow-[0_4px_18px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_18px_rgba(0,0,0,0.32)] text-[#1D1D1F] dark:text-white ${className}`}
+        style={{ backgroundColor: "var(--color-surface)" }}
+        className={`rounded-[24px] border border-black/[0.08] dark:border-white/[0.12] shadow-[0_4px_18px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_18px_rgba(0,0,0,0.32)] text-[#1D1D1F] dark:text-white ${className}`}
       >
         {children}
       </div>
