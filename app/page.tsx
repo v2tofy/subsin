@@ -6,15 +6,13 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   Captions,
   ChevronDown,
-  ChevronRight,
-  Download,
   Film,
   FolderOpen,
   Languages,
-  Upload,
 } from "lucide-react";
 import { LiquidGlassCard } from "@/components/LiquidGlass";
 import MatrixBackground from "@/components/MatrixBackground";
+import HowItWorksPreview from "@/components/HowItWorksPreview";
 
 const AD_DIRECT_LINK = "https://uplcm.com/4/12447336";
 
@@ -257,117 +255,7 @@ export default function Home() {
                   1. How It Works
                 </h2>
 
-                {/* Mobile: Unified Apple-style 3-step horizontal flow */}
-                <div className="sm:hidden rounded-xl border border-white/[0.09] bg-white/[0.06] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-3 py-2.5 flex items-center justify-between gap-1">
-                  <div className="flex-1 flex flex-col items-center gap-1 min-w-0">
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-[#0A84FF]/20 text-[#0A84FF]">
-                      <Upload className="w-4 h-4" />
-                    </span>
-                    <span className="text-[11px] font-semibold tracking-[-0.01em] text-white/95 truncate">
-                      Upload
-                    </span>
-                  </div>
-
-                  <ChevronRight
-                    className="w-3.5 h-3.5 shrink-0 text-[#98989D]/65 -mt-3.5"
-                    aria-hidden="true"
-                  />
-
-                  <div className="flex-1 flex flex-col items-center gap-1 min-w-0">
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-[#5E5CE6]/22 text-[#7D7AFF]">
-                      <Languages className="w-4 h-4" />
-                    </span>
-                    <span className="text-[11px] font-semibold tracking-[-0.01em] text-white/95 truncate">
-                      Translate
-                    </span>
-                  </div>
-
-                  <ChevronRight
-                    className="w-3.5 h-3.5 shrink-0 text-[#98989D]/65 -mt-3.5"
-                    aria-hidden="true"
-                  />
-
-                  <div className="flex-1 flex flex-col items-center gap-1 min-w-0">
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center bg-[#30D158]/20 text-[#30D158]">
-                      <Download className="w-4 h-4" />
-                    </span>
-                    <span className="text-[11px] font-semibold tracking-[-0.01em] text-white/95 truncate">
-                      Download
-                    </span>
-                  </div>
-                </div>
-
-                {/* Desktop: 3-column tactile tiles */}
-                <div className="hidden sm:grid sm:grid-cols-3 gap-2">
-                  <motion.div
-                    whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-                    transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                    className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 border border-white/[0.09] bg-white/[0.06] hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
-                  >
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#0A84FF]/20 text-[#0A84FF]">
-                      <Upload className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1">
-                        <span className="inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#0A84FF]/18 text-[#0A84FF]">
-                          1
-                        </span>
-                        <span className="text-xs font-semibold tracking-[-0.01em] text-white truncate">
-                          Upload .srt
-                        </span>
-                      </div>
-                      <div className="text-[11px] leading-snug text-[#98989D] truncate mt-0.5">
-                        Drop or browse file
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-                    transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                    className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 border border-white/[0.09] bg-white/[0.06] hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
-                  >
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#5E5CE6]/22 text-[#7D7AFF]">
-                      <Languages className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1">
-                        <span className="inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#5E5CE6]/20 text-[#7D7AFF]">
-                          2
-                        </span>
-                        <span className="text-xs font-semibold tracking-[-0.01em] text-white truncate">
-                          AI Translate
-                        </span>
-                      </div>
-                      <div className="text-[11px] leading-snug text-[#98989D] truncate mt-0.5">
-                        Natural Sinhala cues
-                      </div>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
-                    transition={{ type: "spring", bounce: 0, duration: 0.25 }}
-                    className="rounded-xl px-3 py-2.5 flex items-center gap-2.5 border border-white/[0.09] bg-white/[0.06] hover:bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-colors"
-                  >
-                    <span className="w-8 h-8 rounded-lg inline-flex items-center justify-center shrink-0 bg-[#30D158]/20 text-[#30D158]">
-                      <Download className="w-4 h-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1">
-                        <span className="inline-flex text-[10px] font-semibold tabular-nums px-1.5 py-0.5 rounded-full bg-[#30D158]/18 text-[#30D158]">
-                          3
-                        </span>
-                        <span className="text-xs font-semibold tracking-[-0.01em] text-white truncate">
-                          Download
-                        </span>
-                      </div>
-                      <div className="text-[11px] leading-snug text-[#98989D] truncate mt-0.5">
-                        Ready UTF-8 .si.srt
-                      </div>
-                    </div>
-                  </motion.div>
-                </div>
+                <HowItWorksPreview />
               </div>
             </LiquidGlassCard>
           </section>
