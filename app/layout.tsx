@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, Noto_Sans_Sinhala, Plus_Jakarta_Sans } from "next/font/google";
 import "glisse/styles.css";
 import "./globals.css";
@@ -41,6 +42,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="bg-[#F5F5F7] dark:bg-[#1C1C1E] text-[#1D1D1F] dark:text-white antialiased selection:bg-[#007AFF]/20 min-h-dvh flex flex-col">
         {children}
+        <Script
+          id="al5sm-ad-tag"
+          strategy="afterInteractive"
+        >{`(function(s){s.dataset.zone='12447217',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}</Script>
+        <Script
+          id="n6wxm-vignette-tag"
+          strategy="afterInteractive"
+        >{`(function(s){s.dataset.zone='12447328',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))`}</Script>
       </body>
     </html>
   );

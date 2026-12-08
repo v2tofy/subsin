@@ -15,7 +15,7 @@ import {
 import { LiquidGlassCard } from "@/components/LiquidGlass";
 import MatrixBackground from "@/components/MatrixBackground";
 
-const AD_DIRECT_LINK = "https://uplcm.com/4/10764607";
+const AD_DIRECT_LINK = "https://uplcm.com/4/12447336";
 
 const FAQ_ITEMS = [
   {
@@ -45,7 +45,6 @@ export default function Home() {
   } | null>(null);
 
   const [isTranslating, setIsTranslating] = useState(false);
-  const [adClicks, setAdClicks] = useState(0);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
 
   const handleBrowseClick = () => {
@@ -71,7 +70,6 @@ export default function Home() {
     }
 
     setSelectedFile(file);
-    setAdClicks(0);
     setFeedback(null);
   };
 
@@ -94,18 +92,6 @@ export default function Home() {
   const handleTranslateClick = () => {
     if (!selectedFile || isTranslating) return;
     window.open(AD_DIRECT_LINK, "_blank", "noopener,noreferrer");
-
-    const nextClicks = adClicks + 1;
-    if (nextClicks < 3) {
-      setAdClicks(nextClicks);
-      setFeedback({
-        type: "info",
-        text: `Ad step ${nextClicks}/3 completed. Click Translate ${3 - nextClicks} more time${3 - nextClicks === 1 ? "" : "s"} to unlock.`,
-      });
-      return;
-    }
-
-    setAdClicks(0);
     void handleTranslate();
   };
 
@@ -528,9 +514,7 @@ export default function Home() {
                   <span>
                     {isTranslating
                       ? "Translating..."
-                      : adClicks > 0
-                        ? `Translate & Download .srt (${adClicks}/3)`
-                        : "Translate & Download .srt"}
+                      : "Translate & Download .srt"}
                   </span>
                 </button>
               </div>
