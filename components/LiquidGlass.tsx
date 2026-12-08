@@ -3,14 +3,16 @@
 import React, { useSyncExternalStore } from "react";
 import { Glass } from "glisse";
 
+const MOBILE_QUERY = "(max-width: 639px), (pointer: coarse)";
+
 function subscribeMobile(callback: () => void) {
-  const mq = window.matchMedia("(max-width: 639px)");
+  const mq = window.matchMedia(MOBILE_QUERY);
   mq.addEventListener("change", callback);
   return () => mq.removeEventListener("change", callback);
 }
 
 function getMobileSnapshot(): boolean {
-  return window.matchMedia("(max-width: 639px)").matches;
+  return window.matchMedia(MOBILE_QUERY).matches;
 }
 
 function getServerSnapshot(): boolean {

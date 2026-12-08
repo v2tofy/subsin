@@ -62,12 +62,15 @@ export default function MatrixBackground() {
       return timecodeChars[Math.floor(Math.random() * timecodeChars.length)];
     }
 
+    const coarsePointerQuery = window.matchMedia("(pointer: coarse)");
+
     function resizeCanvas() {
       if (!canvas || !ctx) return;
-      width = window.innerWidth;
-      height = window.innerHeight;
-      const isMobile = width < 640;
-      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(1, Math.round(rect.width || window.innerWidth));
+      height = Math.max(1, Math.round(rect.height || window.innerHeight));
+      const isPhone = coarsePointerQuery.matches || Math.min(width, height) < 640;
+      const dpr = isPhone ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -76,7 +79,7 @@ export default function MatrixBackground() {
       const nextDrops = new Array<number>(columns);
       for (let i = 0; i < columns; i++) {
         nextDrops[i] =
-          i < drops.length
+          i < drops.length && drops[i] * fontSize <= height
             ? drops[i]
             : Math.floor(Math.random() * -(height / fontSize));
       }
@@ -117,7 +120,7 @@ export default function MatrixBackground() {
         "rgba(110, 110, 115, 0.22)", // Apple Gray (#6E6E73)
       ];
 
-      const isMobile = width < 640;
+      const isPhone = coarsePointerQuery.matches || Math.min(width, height) < 640;
       const centerHalfWidth = 336; // max-w-2xl (672px) / 2
       const centerLeft = width * 0.5 - centerHalfWidth;
       const centerRight = width * 0.5 + centerHalfWidth;
@@ -125,7 +128,7 @@ export default function MatrixBackground() {
       for (let i = 0; i < columns; i++) {
         const y = drops[i] * fontSize;
         const x = i * columnWidth + columnWidth * 0.5;
-        if (y > 0 && (isMobile || x < centerLeft || x > centerRight)) {
+        if (y > 0 && (isPhone || x < centerLeft || x > centerRight)) {
           const char = pickChar();
           ctx.fillStyle = isDark
             ? darkTrailPalette[i % darkTrailPalette.length]
@@ -141,8 +144,25 @@ export default function MatrixBackground() {
       }
     }
 
+    let orientationTimer: number | null = null;
+    const handleOrientationChange = () => {
+      if (orientationTimer !== null) {
+        window.clearTimeout(orientationTimer);
+      }
+      orientationTimer = window.setTimeout(resizeCanvas, 120);
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(resizeCanvas)
+        : null;
+    resizeObserver?.observe(canvas);
+
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("orientationchange", handleOrientationChange, {
+      passive: true,
+    });
     if (typeof darkQuery.addEventListener === "function") {
       darkQuery.addEventListener("change", resizeCanvas);
     }
@@ -151,7 +171,12 @@ export default function MatrixBackground() {
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
+      if (orientationTimer !== null) {
+        window.clearTimeout(orientationTimer);
+      }
+      resizeObserver?.disconnect();
       window.removeEventListener("resize", resizeCanvas);
+      window.removeEventListener("orientationchange", handleOrientationChange);
       if (typeof darkQuery.removeEventListener === "function") {
         darkQuery.removeEventListener("change", resizeCanvas);
       }
