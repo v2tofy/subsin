@@ -42,7 +42,7 @@ export default function MatrixBackground() {
     const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const fontSize = 15;
     const columnWidth = 22;
-    const frameIntervalMs = 55;
+    const frameIntervalMs = 95;
 
     let width = 0;
     let height = 0;
@@ -64,9 +64,10 @@ export default function MatrixBackground() {
 
     function resizeCanvas() {
       if (!canvas || !ctx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
+      const dpr =
+        width < 640 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

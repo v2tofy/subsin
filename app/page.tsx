@@ -715,17 +715,17 @@ export default function Home() {
                               initial={
                                 prefersReducedMotion
                                   ? { opacity: 0 }
-                                  : { opacity: 0, y: -4, filter: "blur(4px)" }
+                                  : { opacity: 0, y: -4 }
                               }
                               animate={
                                 prefersReducedMotion
                                   ? { opacity: 1 }
-                                  : { opacity: 1, y: 0, filter: "blur(0px)" }
+                                  : { opacity: 1, y: 0 }
                               }
                               exit={
                                 prefersReducedMotion
                                   ? { opacity: 0 }
-                                  : { opacity: 0, y: -3, filter: "blur(3px)" }
+                                  : { opacity: 0, y: -3 }
                               }
                               transition={
                                 prefersReducedMotion
